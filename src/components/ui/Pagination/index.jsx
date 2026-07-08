@@ -19,7 +19,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
    <button
     onClick={() => onPageChange(currentPage - 1)}
     disabled={currentPage === 1}
-    className="p-2.5 rounded-xl text-secondary-500 hover:bg-secondary-100:bg-secondary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus-ring"
+    className="p-2.5 rounded-xl text-secondary-500 hover:bg-secondary-100:bg-secondary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
     aria-label="Previous page"
    >
     <HiChevronLeft className="w-5 h-5" />
@@ -27,7 +27,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
 
    {start > 1 && (
     <>
-     <button onClick={() => onPageChange(1)} className="w-10 h-10 rounded-xl text-sm font-medium text-secondary-500 hover:bg-secondary-100:bg-secondary-800 transition-colors focus-ring">1</button>
+     <button onClick={() => onPageChange(1)} className="w-10 h-10 rounded-xl text-sm font-medium text-secondary-500 hover:bg-secondary-100:bg-secondary-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">1</button>
      {start > 2 && <span className="px-1 text-secondary-400">...</span>}
     </>
    )}
@@ -37,7 +37,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
      key={page}
      onClick={() => onPageChange(page)}
      className={cn(
-      'w-10 h-10 rounded-xl text-sm font-medium transition-all focus-ring',
+      'w-10 h-10 rounded-xl text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2',
       page === currentPage
        ? 'bg-primary-500 text-white shadow-md shadow-primary-500/20'
        : 'text-secondary-500 hover:bg-secondary-100:bg-secondary-800'
@@ -51,14 +51,14 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
    {end < totalPages && (
     <>
      {end < totalPages - 1 && <span className="px-1 text-secondary-400">...</span>}
-     <button onClick={() => onPageChange(totalPages)} className="w-10 h-10 rounded-xl text-sm font-medium text-secondary-500 hover:bg-secondary-100:bg-secondary-800 transition-colors focus-ring">{totalPages}</button>
+     <button onClick={() => onPageChange(totalPages)} className="w-10 h-10 rounded-xl text-sm font-medium text-secondary-500 hover:bg-secondary-100:bg-secondary-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">{totalPages}</button>
     </>
    )}
 
    <button
     onClick={() => onPageChange(currentPage + 1)}
     disabled={currentPage === totalPages}
-    className="p-2.5 rounded-xl text-secondary-500 hover:bg-secondary-100:bg-secondary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus-ring"
+    className="p-2.5 rounded-xl text-secondary-500 hover:bg-secondary-100:bg-secondary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
     aria-label="Next page"
    >
     <HiChevronRight className="w-5 h-5" />

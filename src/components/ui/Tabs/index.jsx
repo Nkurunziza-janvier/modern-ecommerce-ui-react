@@ -20,7 +20,7 @@ export default function Tabs({ tabs, defaultIndex = 0, onChange, className }) {
       aria-selected={index === activeIndex}
       onClick={() => handleClick(index)}
       className={cn(
-       'relative px-4 sm:px-6 py-3 text-sm font-medium transition-colors focus-ring',
+       'relative px-4 sm:px-6 py-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2',
        index === activeIndex
         ? 'text-primary-600'
         : 'text-secondary-500 hover:text-secondary-700:text-secondary-300'

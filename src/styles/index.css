@@ -3,16 +3,16 @@
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary-50: #fffbeb;
-  --color-primary-100: #fef3c7;
-  --color-primary-200: #fde68a;
-  --color-primary-300: #fcd34d;
-  --color-primary-400: #fbbf24;
-  --color-primary-500: #f59e0b;
-  --color-primary-600: #d97706;
-  --color-primary-700: #b45309;
-  --color-primary-800: #92400e;
-  --color-primary-900: #78350f;
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
 
   --color-secondary-50: #f8fafc;
   --color-secondary-100: #f1f5f9;
@@ -25,16 +25,16 @@
   --color-secondary-800: #1e293b;
   --color-secondary-900: #0f172a;
 
-  --color-accent-50: #eef2ff;
-  --color-accent-100: #e0e7ff;
-  --color-accent-200: #c7d2fe;
-  --color-accent-300: #a5b4fc;
-  --color-accent-400: #818cf8;
-  --color-accent-500: #6366f1;
-  --color-accent-600: #4f46e5;
-  --color-accent-700: #4338ca;
-  --color-accent-800: #3730a3;
-  --color-accent-900: #312e81;
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
 
   --color-success-50: #f0fdf4;
   --color-success-100: #dcfce7;
@@ -87,7 +87,11 @@
   }
 
   body {
-    @apply bg-white text-gray-900;
+    @apply bg-white text-secondary-900 antialiased;
+  }
+
+  .dark body {
+    @apply bg-secondary-900 text-white;
   }
 
   ::selection {
@@ -97,62 +101,81 @@
   * {
     @apply border-secondary-200;
   }
+
+  .dark * {
+    @apply border-secondary-700;
+  }
 }
 
-@layer components {
-  .container-premium {
-    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+@utility container-premium {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @media (width >= 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
+  @media (width >= 1024px) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
 
-  .section-padding {
-    @apply py-12 sm:py-16 lg:py-20;
+@utility section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  @media (width >= 640px) {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
+  @media (width >= 1024px) {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
 
-  .glass {
-    @apply bg-white/80 backdrop-blur-xl;
-  }
+@utility text-gradient {
+  background-image: linear-gradient(to right, var(--color-primary-500), var(--color-accent-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-  .text-gradient {
-    @apply bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent;
+@utility card-hover {
+  transition: all 0.3s;
+  &:hover {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05);
+    --tw-translate-y: -0.25rem;
+    translate: 0 -0.25rem;
   }
+}
 
-  .shadow-premium {
-    @apply shadow-lg shadow-black/5;
-  }
+@utility glass {
+  background-color: color-mix(in srgb, white 80%, transparent);
+  backdrop-filter: blur(24px);
+}
 
-  .shadow-premium-lg {
-    @apply shadow-xl shadow-black/5;
-  }
+@utility shadow-premium {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+}
 
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5;
-  }
-
-  .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
-  }
+@utility shadow-premium-lg {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05);
 }
 
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    &::-webkit-scrollbar { display: none; }
   }
 
   .scrollbar-thin {
     scrollbar-width: thin;
-    &::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    &::-webkit-scrollbar-track {
-      @apply bg-transparent;
-    }
-    &::-webkit-scrollbar-thumb {
-      @apply bg-secondary-300 rounded-full;
-    }
+    &::-webkit-scrollbar { width: 6px; height: 6px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: var(--color-secondary-300); border-radius: 9999px; }
   }
 }

@@ -10,7 +10,7 @@ export function AccordionItem({ title, children, defaultOpen = false }) {
   <div className="border-b border-secondary-100">
    <button
     onClick={() => setIsOpen(!isOpen)}
-    className="w-full flex items-center justify-between py-4 text-left focus-ring"
+    className="w-full flex items-center justify-between py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
     aria-expanded={isOpen}
    >
     <span className="font-medium text-gray-900">{title}</span>

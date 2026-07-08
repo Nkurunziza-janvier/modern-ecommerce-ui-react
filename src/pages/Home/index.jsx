@@ -1,355 +1,567 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { HiArrowRight, HiShieldCheck, HiTruck, HiArrowPath, HiPhone } from 'react-icons/hi2'
-import ProductCard from '@/components/product/ProductCard'
-import Card from '@/components/ui/Card'
-import Button from '@/components/ui/Button'
-import Countdown from '@/components/ui/Countdown'
+import { Link } from 'react-router-dom'
+import {
+  HiArrowRight,
+  HiShieldCheck,
+  HiTruck,
+  HiArrowPath,
+  HiPhone,
+  HiStar,
+  HiHeart,
+  HiShoppingBag,
+  HiCheck,
+  HiChevronRight,
+  HiSparkles,
+  HiFire,
+  HiClock,
+  HiTag,
+  HiCube,
+  HiBanknotes,
+  HiArrowTrendingUp,
+  HiUserGroup,
+} from 'react-icons/hi2'
 import { products, categories, brands } from '@/data/products'
+import ProductCard from '@/components/product/ProductCard'
+import Button from '@/components/ui/Button'
+import Card from '@/components/ui/Card'
+import Rating from '@/components/ui/Rating'
+import Badge from '@/components/ui/Badge'
+import Countdown from '@/components/ui/Countdown'
 
 const fadeUp = {
- initial: { opacity: 0, y: 30 },
- whileInView: { opacity: 1, y: 0 },
- viewport: { once: true, margin: '-50px' },
- transition: { duration: 0.5 },
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-50px' },
+  transition: { duration: 0.5 },
 }
 
-const stagger = {
- initial: { opacity: 0 },
- whileInView: { opacity: 1 },
- viewport: { once: true },
- transition: { staggerChildren: 0.1 },
+const staggerContainer = {
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
+  viewport: { once: true },
+  transition: { staggerChildren: 0.1 },
 }
+
+const fadeUpChild = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-50px' },
+  transition: { duration: 0.5 },
+}
+
+const testimonials = [
+  {
+    id: 1,
+    name: 'Sarah Mitchell',
+    role: 'Fashion Blogger',
+    content:
+      'The quality of products exceeded my expectations. Fast shipping and beautiful packaging. My new go-to for premium shopping.',
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: 'James Chen',
+    role: 'Interior Designer',
+    content:
+      'Exceptional curation and attention to detail. Every piece feels thoughtfully selected. The customer service is world-class.',
+    rating: 5,
+  },
+  {
+    id: 3,
+    name: 'Emily Rodriguez',
+    role: 'Lifestyle Influencer',
+    content:
+      'I love how easy it is to find exactly what I need. The filters are intuitive and the product quality is consistently outstanding.',
+    rating: 4,
+  },
+]
+
+const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 8)
+const trendingProducts = products.filter((p) => p.isTrending).slice(0, 8)
 
 export default function Home() {
- const featured = products.filter(p => p.isFeatured).slice(0, 8)
- const trending = products.filter(p => p.isTrending).slice(0, 8)
- const newArrivals = products.filter(p => p.isNew).slice(0, 8)
-
- return (
-  <>
-   <Helmet>
-    <title>ShopPremium - Your Premium Shopping Destination</title>
-    <meta name="description" content="Discover premium products curated for quality. Shop the latest in electronics, fashion, home & living, and more." />
-   </Helmet>
-
-   {/* Hero Section */}
-   <section className="relative overflow-hidden bg-gradient-to-br from-secondary-50 via-white to-primary-50">
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-200/20 via-transparent to-transparent" />
-    <div className="container-premium relative">
-     <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[70vh] py-12 lg:py-0">
-      <div className="space-y-8">
-       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 text-primary-700 text-sm font-medium">
-         <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-         New Season Collection 2026
-        </span>
-       </motion.div>
-       <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-[1.1] tracking-tight"
-       >
-        Elevate Your{' '}
-        <span className="text-gradient">Style</span>
-        <br />With Premium Picks
-       </motion.h1>
-       <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="text-lg sm:text-xl text-secondary-500 max-w-lg leading-relaxed"
-       >
-        Curated collections from the world's finest brands. Discover products that define quality and craftsmanship.
-       </motion.p>
-       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="flex flex-col sm:flex-row gap-4"
-       >
-        <Link to="/shop">
-         <Button size="xl" className="text-base px-10">
-          Shop Now <HiArrowRight className="w-5 h-5" />
-         </Button>
-        </Link>
-        <Link to="/collection">
-         <Button variant="outline" size="xl" className="text-base px-10">
-          View Collections
-         </Button>
-        </Link>
-       </motion.div>
-       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="flex items-center gap-8 pt-4"
-       >
-        {['Free Shipping', '30-Day Returns', '24/7 Support'].map(item => (
-         <div key={item} className="flex items-center gap-2 text-sm text-secondary-500">
-          <span className="w-1.5 h-1.5 rounded-full bg-success-500" />
-          {item}
-         </div>
-        ))}
-       </motion.div>
-      </div>
-      <motion.div
-       initial={{ opacity: 0, scale: 0.9 }}
-       animate={{ opacity: 1, scale: 1 }}
-       transition={{ duration: 0.7, delay: 0.2 }}
-       className="relative hidden lg:block"
-      >
-       <div className="relative aspect-square">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-[3rem] transform rotate-6" />
-        <img
-         src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80"
-         alt="Hero"
-         className="w-full h-full object-cover rounded-[2rem] shadow-2xl"
+  return (
+    <>
+      <Helmet>
+        <title>Premium E-Commerce – Discover Curated Products</title>
+        <meta
+          name="description"
+          content="Shop premium curated products with fast shipping, secure payments, and exceptional quality."
         />
-        <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5">
-         <p className="text-sm text-secondary-500">Trending Now</p>
-         <p className="text-2xl font-bold text-gray-900">2,847+</p>
-         <p className="text-xs text-secondary-400">Products sold today</p>
+      </Helmet>
+
+      {/* ─────────────── 1. HERO ─────────────── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-accent-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-200/30 via-transparent to-transparent dark:from-primary-800/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-accent-200/20 via-transparent to-transparent dark:from-accent-800/10" />
+        <div className="container-premium relative z-10">
+          <div className="section-padding flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
+            {/* left */}
+            <motion.div className="flex-1 text-center lg:text-left" {...fadeUp}>
+              <Badge variant="primary" className="mb-6 inline-flex items-center gap-2 px-4 py-2 text-sm">
+                <HiSparkles className="h-4 w-4" />
+                Premium Collection 2026
+              </Badge>
+              <h1 className="text-gradient mb-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Discover Premium Products
+              </h1>
+              <p className="mb-8 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400 lg:text-xl">
+                Curated for those who refuse to compromise. Explore hand-picked collections
+                from the world&apos;s most respected brands, delivered to your doorstep.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button size="lg" className="group gap-2">
+                  Shop Now
+                  <HiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+                <Button variant="outline" size="lg" className="group gap-2">
+                  Explore Collections
+                  <HiChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </div>
+              {/* stats */}
+              <motion.div
+                className="mt-12 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8 dark:border-gray-800"
+                {...staggerContainer}
+              >
+                {[
+                  { value: '10K+', label: 'Products', icon: HiCube },
+                  { value: '50K+', label: 'Happy Customers', icon: HiUserGroup },
+                  { value: '4.9', label: 'Avg Rating', icon: HiStar },
+                ].map((stat) => (
+                  <motion.div key={stat.label} className="text-center lg:text-left" {...fadeUpChild}>
+                    <stat.icon className="mx-auto mb-2 h-5 w-5 text-primary-600 dark:text-primary-400 lg:mx-0" />
+                    <div className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            {/* right – featured visual */}
+            <motion.div
+              className="relative flex-1"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl bg-gradient-to-br from-primary-100 to-accent-100 p-2 shadow-premium-lg dark:from-primary-900/30 dark:to-accent-900/30">
+                <div className="flex h-full w-full items-center justify-center rounded-xl bg-white dark:bg-gray-900">
+                  <img
+                    src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&q=80"
+                    alt="Featured product"
+                    className="h-full w-full rounded-xl object-cover"
+                  />
+                </div>
+                {/* floating badges */}
+                <div className="absolute -left-4 top-8 rounded-xl bg-white p-3 shadow-premium dark:bg-gray-800">
+                  <div className="flex items-center gap-2">
+                    <HiCheck className="h-5 w-5 text-green-500" />
+                    <span className="text-sm font-medium">Premium Quality</span>
+                  </div>
+                </div>
+                <div className="absolute -bottom-4 -right-4 rounded-xl bg-white p-3 shadow-premium dark:bg-gray-800">
+                  <div className="flex items-center gap-2">
+                    <HiStar className="h-5 w-5 text-yellow-400" />
+                    <span className="text-sm font-medium">Top Rated</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
-        <div className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5">
-         <div className="flex items-center gap-2 mb-1">
-          {[1,2,3,4,5].map(i => <span key={i} className="text-warning-400 text-sm">★</span>)}
-         </div>
-         <p className="text-sm font-medium text-gray-900">4.9 Average Rating</p>
-         <p className="text-xs text-secondary-400">From 50k+ reviews</p>
+      </section>
+
+      {/* ─────────────── 2. TRUST BAR ─────────────── */}
+      <section className="bg-white dark:bg-gray-900">
+        <div className="container-premium">
+          <div className="section-padding grid grid-cols-2 gap-6 md:grid-cols-4">
+            {[
+              { icon: HiTruck, title: 'Free Shipping', desc: 'On orders over $50' },
+              { icon: HiShieldCheck, title: 'Secure Payment', desc: '256-bit encrypted' },
+              { icon: HiArrowPath, title: 'Easy Returns', desc: '30-day return policy' },
+              { icon: HiPhone, title: '24/7 Support', desc: 'Dedicated help center' },
+            ].map((item) => (
+              <motion.div
+                key={item.title}
+                className="card-hover flex items-center gap-4 rounded-xl p-4"
+                {...fadeUp}
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
+                  <item.icon className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
-       </div>
-      </motion.div>
-     </div>
-    </div>
-   </section>
+      </section>
 
-   {/* Trust Bar */}
-   <section className="border-y border-secondary-100">
-    <div className="container-premium py-6">
-     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-      {[
-       { icon: HiTruck, title: 'Free Shipping', desc: 'On orders over $50' },
-       { icon: HiShieldCheck, title: 'Secure Payment', desc: '100% secure checkout' },
-       { icon: HiArrowPath, title: 'Easy Returns', desc: '30-day return policy' },
-       { icon: HiPhone, title: '24/7 Support', desc: 'Dedicated support team' },
-      ].map((item, i) => (
-       <motion.div key={i} {...fadeUp} className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
-         <item.icon className="w-6 h-6 text-primary-500" />
+      {/* ─────────────── 3. FEATURED CATEGORIES ─────────────── */}
+      <section className="bg-gray-50 dark:bg-gray-950">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-10 flex items-end justify-between" {...fadeUp}>
+              <div>
+                <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                  Categories
+                </span>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                  Shop by Category
+                </h2>
+              </div>
+              <Link
+                to="/categories"
+                className="group hidden items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 sm:flex"
+              >
+                View All
+                <HiChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+            <motion.div
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4"
+              {...staggerContainer}
+            >
+              {categories.slice(0, 8).map((cat) => (
+                <motion.div key={cat.id} {...fadeUpChild}>
+                  <Link
+                    to={`/category/${cat.slug}`}
+                    className="card-hover group relative block overflow-hidden rounded-2xl"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={cat.image}
+                        alt={cat.name}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <h3 className="text-lg font-semibold text-white">{cat.name}</h3>
+                      <p className="text-sm text-white/80">{cat.productCount} Products</p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+            <motion.div className="mt-8 text-center sm:hidden" {...fadeUp}>
+              <Button variant="outline" size="sm" className="gap-2">
+                View All Categories
+                <HiChevronRight className="h-4 w-4" />
+              </Button>
+            </motion.div>
+          </div>
         </div>
-        <div>
-         <p className="text-sm font-semibold text-gray-900">{item.title}</p>
-         <p className="text-xs text-secondary-500">{item.desc}</p>
+      </section>
+
+      {/* ─────────────── 4. FEATURED PRODUCTS ─────────────── */}
+      <section className="bg-white dark:bg-gray-900">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-10 flex items-end justify-between" {...fadeUp}>
+              <div>
+                <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                  Featured
+                </span>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                  Featured Products
+                </h2>
+              </div>
+              <Link
+                to="/products"
+                className="group hidden items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 sm:flex"
+              >
+                View All
+                <HiChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+            <motion.div
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+              {...staggerContainer}
+            >
+              {featuredProducts.map((product) => (
+                <motion.div key={product.id} {...fadeUpChild}>
+                  <ProductCard product={product} />
+                </motion.div>
+              ))}
+            </motion.div>
+            <motion.div className="mt-8 text-center sm:hidden" {...fadeUp}>
+              <Button variant="outline" size="sm" className="gap-2">
+                View All Products
+                <HiChevronRight className="h-4 w-4" />
+              </Button>
+            </motion.div>
+          </div>
         </div>
-       </motion.div>
-      ))}
-     </div>
-    </div>
-   </section>
+      </section>
 
-   {/* Categories */}
-   <section className="section-padding">
-    <div className="container-premium">
-     <motion.div {...fadeUp} className="flex items-end justify-between mb-10">
-      <div>
-       <span className="text-xs font-semibold text-primary-500 uppercase tracking-widest">Categories</span>
-       <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Shop by Category</h2>
-      </div>
-      <Link to="/categories" className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary-500 hover:text-primary-600 transition-colors">
-       View All <HiArrowRight className="w-4 h-4" />
-      </Link>
-     </motion.div>
-     <motion.div {...stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
-      {categories.slice(0, 8).map(cat => (
-       <motion.div key={cat.id} variants={fadeUp}>
-        <Link to={`/shop?category=${cat.slug}`} className="group block relative rounded-2xl overflow-hidden aspect-[4/3]">
-         <img src={cat.image} alt={cat.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-         <div className="absolute bottom-0 left-0 right-0 p-4">
-          <h3 className="text-white font-semibold text-lg">{cat.name}</h3>
-          <p className="text-white/70 text-sm">{cat.count} Products</p>
-         </div>
-        </Link>
-       </motion.div>
-      ))}
-     </motion.div>
-    </div>
-   </section>
+      {/* ─────────────── 5. PROMOTIONAL BANNER ─────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80"
+            alt="Summer collection"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-900/80 via-primary-900/60 to-primary-900/30" />
+        </div>
+        <div className="container-premium relative z-10">
+          <div className="section-padding flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div className="max-w-xl">
+              <Badge variant="accent" className="mb-4 inline-flex items-center gap-2 px-4 py-2 text-sm">
+                <HiFire className="h-4 w-4" />
+                Limited Time Offer
+              </Badge>
+              <h2 className="mb-2 text-4xl font-bold text-white sm:text-5xl">
+                Summer Collection 2026
+              </h2>
+              <p className="mb-2 text-3xl font-extrabold text-accent-300">
+                Up to 40% Off
+              </p>
+              <p className="text-white/80">
+                Premium styles for the season. Don&apos;t miss out on exclusive deals.
+              </p>
+            </div>
+            <div className="flex flex-col items-center gap-6 md:items-end">
+              <Countdown targetDate="2026-08-31T23:59:59" />
+              <Button size="lg" variant="accent" className="group gap-2 shadow-premium">
+                Shop the Sale
+                <HiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-   {/* Flash Sale */}
-   <section className="section-padding bg-gradient-to-r from-danger-500 via-danger-600 to-rose-600">
-    <div className="container-premium">
-     <div className="grid lg:grid-cols-2 gap-12 items-center">
-      <motion.div {...fadeUp} className="space-y-6">
-       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-medium">
-        <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-        Limited Time Offer
-       </span>
-       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-        Flash Sale
-        <br />
-        <span className="text-yellow-300">Up to 60% Off</span>
-       </h2>
-       <p className="text-white/80 text-lg">Grab the best deals before they're gone. Limited stock available.</p>
-       <Countdown targetDate="2026-12-31" />
-       <Link to="/flash-sale">
-        <Button variant="secondary" size="xl" className="!bg-white !text-danger-600 hover:!bg-gray-100">
-         Shop Flash Sale <HiArrowRight className="w-5 h-5" />
-        </Button>
-       </Link>
-      </motion.div>
-      <motion.div
-       initial={{ opacity: 0, x: 30 }}
-       whileInView={{ opacity: 1, x: 0 }}
-       viewport={{ once: true }}
-       className="grid grid-cols-2 gap-4"
-      >
-       {products.filter(p => p.discount >= 20).slice(0, 4).map(product => (
-        <Link key={product.id} to={`/product/${product.slug}`} className="group bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-colors">
-         <img src={product.images[0]} alt={product.name} className="w-full aspect-square object-cover rounded-xl mb-3 group-hover:scale-105 transition-transform duration-300" />
-         <p className="text-white text-sm font-medium truncate">{product.name}</p>
-         <div className="flex items-center gap-2 mt-1">
-          <span className="text-white font-bold">${product.price}</span>
-          <span className="text-white/60 text-xs line-through">${product.comparePrice}</span>
-          <span className="text-yellow-300 text-xs font-bold">-{product.discount}%</span>
-         </div>
-        </Link>
-       ))}
-      </motion.div>
-     </div>
-    </div>
-   </section>
+      {/* ─────────────── 6. TRENDING PRODUCTS ─────────────── */}
+      <section className="bg-gray-50 dark:bg-gray-950">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-10 flex items-end justify-between" {...fadeUp}>
+              <div>
+                <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                  Trending
+                </span>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                  Trending Now
+                </h2>
+              </div>
+              <Link
+                to="/products?sort=trending"
+                className="group hidden items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 sm:flex"
+              >
+                View All
+                <HiChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+            <motion.div
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+              {...staggerContainer}
+            >
+              {trendingProducts.map((product) => (
+                <motion.div key={product.id} {...fadeUpChild}>
+                  <ProductCard product={product} />
+                </motion.div>
+              ))}
+            </motion.div>
+            <motion.div className="mt-8 text-center sm:hidden" {...fadeUp}>
+              <Button variant="outline" size="sm" className="gap-2">
+                View Trending
+                <HiChevronRight className="h-4 w-4" />
+              </Button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-   {/* Featured Products */}
-   <section className="section-padding">
-    <div className="container-premium">
-     <motion.div {...fadeUp} className="flex items-end justify-between mb-10">
-      <div>
-       <span className="text-xs font-semibold text-primary-500 uppercase tracking-widest">Featured</span>
-       <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Featured Products</h2>
-       <p className="text-secondary-500 mt-2">Hand-picked selections just for you</p>
-      </div>
-      <Link to="/shop" className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary-500 hover:text-primary-600">
-       View All <HiArrowRight className="w-4 h-4" />
-      </Link>
-     </motion.div>
-     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-      {featured.map(product => (
-       <ProductCard key={product.id} product={product} />
-      ))}
-     </div>
-    </div>
-   </section>
+      {/* ─────────────── 7. TESTIMONIALS ─────────────── */}
+      <section className="bg-white dark:bg-gray-900">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-12 text-center" {...fadeUp}>
+              <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                Testimonials
+              </span>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                What Our Customers Say
+              </h2>
+            </motion.div>
+            <motion.div
+              className="grid gap-6 md:grid-cols-3"
+              {...staggerContainer}
+            >
+              {testimonials.map((t) => (
+                <motion.div key={t.id} {...fadeUpChild}>
+                  <Card className="card-hover flex h-full flex-col p-6">
+                    <div className="mb-4 flex gap-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <HiStar
+                          key={i}
+                          className={`h-5 w-5 ${
+                            i < t.rating
+                              ? 'text-yellow-400'
+                              : 'text-gray-200 dark:text-gray-700'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <p className="mb-6 flex-1 leading-relaxed text-gray-600 dark:text-gray-400">
+                      &ldquo;{t.content}&rdquo;
+                    </p>
+                    <div className="flex items-center gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 text-sm font-bold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+                        {t.name.split(' ').map((n) => n[0]).join('')}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-900 dark:text-white">{t.name}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{t.role}</p>
+                      </div>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-   {/* Banner */}
-   <section className="container-premium section-padding pt-0">
-    <motion.div {...fadeUp} className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-accent-600 via-accent-700 to-primary-700">
-     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
-     <div className="relative grid md:grid-cols-2 gap-8 items-center p-8 sm:p-12 lg:p-16">
-      <div className="space-y-4">
-       <span className="text-white/80 text-sm font-medium uppercase tracking-wider">Premium Membership</span>
-       <h3 className="text-3xl sm:text-4xl font-bold text-white">Join Premium Club</h3>
-       <p className="text-white/80 text-lg">Get exclusive access to members-only deals, early bird discounts, and free shipping on all orders.</p>
-       <Button variant="secondary" size="xl" className="!bg-white !text-accent-700 hover:!bg-gray-100 mt-4">
-        Learn More <HiArrowRight className="w-5 h-5" />
-       </Button>
-      </div>
-      <div className="hidden md:block">
-       <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80" alt="Premium" className="w-full rounded-2xl shadow-2xl" />
-      </div>
-     </div>
-    </motion.div>
-   </section>
+      {/* ─────────────── 8. TRUST / SECURITY ─────────────── */}
+      <section className="bg-gray-50 dark:bg-gray-950">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-12 text-center" {...fadeUp}>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                Why Shop With Us
+              </h2>
+              <p className="mt-3 text-gray-500 dark:text-gray-400">
+                We go above and beyond to ensure the best experience.
+              </p>
+            </motion.div>
+            <motion.div
+              className="grid gap-8 md:grid-cols-3"
+              {...staggerContainer}
+            >
+              {[
+                {
+                  icon: HiShieldCheck,
+                  title: 'Premium Quality',
+                  desc: 'Every product is hand-picked and vetted by our team of experts to ensure you receive only the finest items.',
+                },
+                {
+                  icon: HiTruck,
+                  title: 'Fast Delivery',
+                  desc: 'Free express shipping on all orders over $50. Most deliveries arrive within 2-3 business days.',
+                },
+                {
+                  icon: HiArrowPath,
+                  title: 'Satisfaction Guaranteed',
+                  desc: 'Not happy with your purchase? Return it within 30 days for a full refund. No questions asked.',
+                },
+              ].map((item) => (
+                <motion.div
+                  key={item.title}
+                  className="card-hover rounded-2xl bg-white p-8 text-center dark:bg-gray-900"
+                  {...fadeUpChild}
+                >
+                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
+                    <item.icon className="h-8 w-8" />
+                  </div>
+                  <h3 className="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="leading-relaxed text-gray-500 dark:text-gray-400">{item.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-   {/* New Arrivals */}
-   <section className="section-padding bg-secondary-50">
-    <div className="container-premium">
-     <motion.div {...fadeUp} className="flex items-end justify-between mb-10">
-      <div>
-       <span className="text-xs font-semibold text-primary-500 uppercase tracking-widest">New</span>
-       <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">New Arrivals</h2>
-       <p className="text-secondary-500 mt-2">The latest products added to our store</p>
-      </div>
-      <Link to="/new-arrivals" className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary-500 hover:text-primary-600">
-       View All <HiArrowRight className="w-4 h-4" />
-      </Link>
-     </motion.div>
-     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-      {newArrivals.map(product => (
-       <ProductCard key={product.id} product={product} />
-      ))}
-     </div>
-    </div>
-   </section>
+      {/* ─────────────── 9. NEWSLETTER ─────────────── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 dark:from-primary-800 dark:via-primary-900 dark:to-gray-950">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
+        <div className="container-premium relative z-10">
+          <div className="section-padding text-center">
+            <motion.div className="mx-auto max-w-2xl" {...fadeUp}>
+              <HiSparkles className="mx-auto mb-4 h-10 w-10 text-primary-200" />
+              <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl">
+                Stay in the Loop
+              </h2>
+              <p className="mb-8 text-lg text-primary-100">
+                Be the first to know about new arrivals, exclusive drops, and special offers.
+              </p>
+              <form
+                className="mx-auto flex max-w-md flex-col gap-3 sm:flex-row"
+                onSubmit={(e) => e.preventDefault()}
+              >
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="flex-1 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-white placeholder-primary-200 outline-none backdrop-blur-sm transition-colors focus:border-white/50 focus:bg-white/20"
+                />
+                <Button
+                  type="submit"
+                  variant="accent"
+                  size="lg"
+                  className="shrink-0 gap-2"
+                >
+                  Subscribe
+                  <HiArrowRight className="h-5 w-5" />
+                </Button>
+              </form>
+              <p className="mt-4 text-sm text-primary-200/80">
+                No spam, unsubscribe anytime.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-   {/* Brands */}
-   <section className="section-padding">
-    <div className="container-premium">
-     <motion.div {...fadeUp} className="text-center mb-12">
-      <span className="text-xs font-semibold text-primary-500 uppercase tracking-widest">Brands</span>
-      <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Featured Brands</h2>
-     </motion.div>
-     <motion.div {...stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
-      {brands.slice(0, 10).map(brand => (
-       <motion.div key={brand.id} variants={fadeUp}>
-        <Link to={`/shop?brand=${brand.slug}`} className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-secondary-50 border border-secondary-100 hover:border-primary-200:border-primary-800 transition-all card-hover">
-         <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center">
-          <span className="text-xl font-bold text-primary-500">{brand.name[0]}</span>
-         </div>
-         <div className="text-center">
-          <p className="font-semibold text-gray-900 text-sm">{brand.name}</p>
-          <p className="text-xs text-secondary-500">{brand.productCount} Products</p>
-         </div>
-        </Link>
-       </motion.div>
-      ))}
-     </motion.div>
-    </div>
-   </section>
-
-   {/* Trending Products */}
-   <section className="section-padding bg-secondary-50">
-    <div className="container-premium">
-     <motion.div {...fadeUp} className="flex items-end justify-between mb-10">
-      <div>
-       <span className="text-xs font-semibold text-primary-500 uppercase tracking-widest">Trending</span>
-       <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Trending Now</h2>
-       <p className="text-secondary-500 mt-2">Most popular products this week</p>
-      </div>
-      <Link to="/shop" className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary-500 hover:text-primary-600">
-       View All <HiArrowRight className="w-4 h-4" />
-      </Link>
-     </motion.div>
-     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-      {trending.map(product => (
-       <ProductCard key={product.id} product={product} />
-      ))}
-     </div>
-    </div>
-   </section>
-
-   {/* Features */}
-   <section className="section-padding">
-    <div className="container-premium">
-     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {[
-       { title: 'Premium Quality', desc: 'Every product is carefully curated for premium quality and durability.', icon: '✦' },
-       { title: 'Fast Delivery', desc: 'Free shipping on orders over $50 with express delivery options available.', icon: '↗' },
-       { title: 'Satisfaction Guaranteed', desc: 'Not satisfied? Return any item within 30 days for a full refund.', icon: '✓' },
-      ].map((item, i) => (
-       <motion.div key={i} {...fadeUp} className="p-6 rounded-2xl bg-secondary-50 border border-secondary-100 card-hover">
-        <span className="text-2xl mb-4 block">{item.icon}</span>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-        <p className="text-secondary-500 text-sm leading-relaxed">{item.desc}</p>
-       </motion.div>
-      ))}
-     </div>
-    </div>
-   </section>
-  </>
- )
+      {/* ─────────────── 10. BRANDS ─────────────── */}
+      <section className="bg-white dark:bg-gray-900">
+        <div className="container-premium">
+          <div className="section-padding">
+            <motion.div className="mb-10 text-center" {...fadeUp}>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+                Featured Brands
+              </h2>
+              <p className="mt-3 text-gray-500 dark:text-gray-400">
+                Discover products from the world&apos;s most trusted names.
+              </p>
+            </motion.div>
+            <motion.div
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+              {...staggerContainer}
+            >
+              {brands.slice(0, 12).map((brand) => (
+                <motion.div key={brand.id} {...fadeUpChild}>
+                  <Link
+                    to={`/brand/${brand.slug}`}
+                    className="card-hover flex flex-col items-center gap-3 rounded-2xl bg-gray-50 p-6 text-center dark:bg-gray-800/50"
+                  >
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary-100 text-xl font-bold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+                      {brand.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                        {brand.name}
+                      </h3>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {brand.productCount} Products
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }

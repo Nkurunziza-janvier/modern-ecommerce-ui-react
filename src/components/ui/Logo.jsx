@@ -19,7 +19,7 @@ export default function Logo({ className, iconOnly = false, size = 'md' }) {
         className="flex-shrink-0 rounded-lg object-cover"
       />
       {!iconOnly && (
-        <span className={cn('font-bold text-gray-900', textSize)}>ShopPremium</span>
+        <span className={cn('font-bold text-gray-900 dark:text-white', textSize)}>ShopPremium</span>
       )}
     </div>
   )

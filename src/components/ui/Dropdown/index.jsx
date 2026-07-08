@@ -12,7 +12,7 @@ export default function Dropdown({ trigger, children, align = 'left', className 
   <div ref={ref} className="relative inline-block">
    <button
     onClick={() => setIsOpen(!isOpen)}
-    className="flex items-center gap-2 focus-ring"
+    className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
     aria-expanded={isOpen}
     aria-haspopup="true"
    >
@@ -46,7 +46,7 @@ export function DropdownItem({ children, onClick, icon, danger }) {
   <button
    onClick={onClick}
    className={cn(
-    'w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors focus-ring',
+    'w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2',
     danger ? 'text-danger-600 hover:bg-danger-50:bg-danger-900/20' : 'text-secondary-700 hover:bg-secondary-50:bg-secondary-800'
    )}
    role="menuitem"

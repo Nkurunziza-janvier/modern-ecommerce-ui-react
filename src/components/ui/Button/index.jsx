@@ -39,7 +39,7 @@ export default function Button({
    whileHover={!disabled ? { scale: 1.01 } : {}}
    whileTap={!disabled ? { scale: 0.99 } : {}}
    className={cn(
-    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 focus-ring shadow-lg disabled:opacity-50 disabled:cursor-not-allowed',
+    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed',
     variants[variant],
     sizes[size],
     fullWidth && 'w-full',

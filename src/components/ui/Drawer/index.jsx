@@ -45,7 +45,7 @@ export default function Drawer({ isOpen, onClose, title, children, side = 'right
       {title && (
        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-secondary-100">
         <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-        <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary-100:bg-secondary-800 transition-colors focus-ring" aria-label="Close drawer">
+        <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary-100:bg-secondary-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2" aria-label="Close drawer">
          <HiXMark className="w-5 h-5" />
         </button>
        </div>

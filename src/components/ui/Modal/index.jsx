@@ -44,7 +44,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', s
        <div className="flex items-center justify-between p-6 border-b border-secondary-100">
         <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
         {showClose && (
-         <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary-100:bg-secondary-800 transition-colors focus-ring" aria-label="Close modal">
+         <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary-100:bg-secondary-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2" aria-label="Close modal">
           <HiXMark className="w-5 h-5" />
          </button>
         )}

@@ -26,7 +26,7 @@ export default function Rating({ value = 0, count, size = 'sm', interactive = fa
        onClick={() => handleClick(star)}
        onMouseEnter={() => interactive && setHovered(star)}
        onMouseLeave={() => interactive && setHovered(0)}
-       className={cn('transition-colors', interactive ? 'cursor-pointer hover:scale-110' : 'cursor-default', 'focus-ring rounded-sm')}
+       className={cn('transition-colors', interactive ? 'cursor-pointer hover:scale-110' : 'cursor-default', 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-sm')}
        aria-label={`${star} star${star > 1 ? 's' : ''}`}
       >
        <HiStar
