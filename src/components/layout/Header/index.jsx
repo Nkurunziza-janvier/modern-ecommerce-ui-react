@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   HiBars3, HiMagnifyingGlass, HiUser, HiHeart,
-  HiShoppingBag, HiChevronDown, HiXMark, HiSun, HiMoon, HiSparkles
+  HiShoppingBag, HiChevronDown, HiXMark, HiSun, HiMoon
 } from 'react-icons/hi2'
 import { useCart } from '@/contexts/CartContext'
 import { useWishlist } from '@/contexts/WishlistContext'
@@ -23,7 +23,7 @@ export default function Header() {
   const location = useLocation()
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isSearchOpen, setSearchOpen] = useState(false)
-  const [isPromoVisible, setPromoVisible] = useState(true)
+
   const [activeMegaMenu, setActiveMegaMenu] = useState(false)
   const megaTimeoutRef = useRef(null)
   const megaRef = useRef(null)
@@ -49,39 +49,11 @@ export default function Header() {
 
   return (
     <>
-      <AnimatePresence>
-        {isPromoVisible && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="hidden lg:block bg-secondary-800 dark:bg-secondary-950 overflow-hidden"
-          >
-            <div className="container-premium flex items-center justify-between py-2">
-              <p className="text-xs text-white/90 tracking-wide flex items-center gap-1.5">
-                <HiSparkles className="w-3.5 h-3.5 text-amber-400" />
-                Free shipping on orders over $50
-                <span className="mx-2 text-white/30">|</span>
-                Use code <span className="font-semibold text-amber-400">WELCOME10</span> for 10% off
-              </p>
-              <button
-                onClick={() => setPromoVisible(false)}
-                className="p-1 rounded-md hover:bg-white/10 transition-colors text-white/60 hover:text-white"
-                aria-label="Dismiss promo bar"
-              >
-                <HiXMark className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <header
         className={cn(
           'fixed left-0 right-0 z-40 transition-all duration-300 top-0',
           'bg-white/95 dark:bg-secondary-900/95 backdrop-blur-md',
           isScrolled && 'shadow-sm dark:shadow-secondary-900/50',
-          isPromoVisible && 'lg:top-9'
         )}
       >
         <div className="container-premium">
@@ -247,7 +219,7 @@ export default function Header() {
         </div>
       </header>
 
-      <div className={cn('transition-all duration-300', isPromoVisible ? 'h-16 lg:h-[116px]' : 'h-16 lg:h-20')} />
+      <div className="h-16 lg:h-20" />
 
       <AnimatePresence>
         {isMobileMenuOpen && (
