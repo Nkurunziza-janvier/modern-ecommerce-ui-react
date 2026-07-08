@@ -86,8 +86,8 @@ export default function Header() {
         style={{ top: isPromoVisible ? '36px' : '0' }}
       >
         <div className="container-premium">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            <div className="flex items-center gap-3 lg:gap-6">
+          <div className="flex items-center justify-between lg:grid lg:grid-cols-3 h-16 lg:h-20">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => setMobileMenuOpen(true)}
                 className="lg:hidden p-2 -ml-2 rounded-xl hover:bg-secondary-50 dark:hover:bg-secondary-800 transition-colors text-secondary-700 dark:text-secondary-300"
@@ -101,7 +101,7 @@ export default function Header() {
               </Link>
             </div>
 
-            <nav className="hidden lg:flex items-center gap-0.5" ref={megaRef}>
+            <nav className="hidden lg:flex items-center justify-center gap-0.5" ref={megaRef}>
               {NAV_ITEMS.slice(0, 6).map((item) => {
                 const isCategories = item.label === 'Categories'
                 return (
@@ -189,7 +189,7 @@ export default function Header() {
               })}
             </nav>
 
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center justify-end gap-0.5">
               <button
                 onClick={() => setSearchOpen(true)}
                 className="p-2.5 rounded-xl hover:bg-secondary-50 dark:hover:bg-secondary-800 transition-colors text-secondary-600 dark:text-secondary-400"
