@@ -78,12 +78,11 @@ export default function Header() {
 
       <header
         className={cn(
-          'fixed left-0 right-0 z-40 transition-all duration-300',
+          'fixed left-0 right-0 z-40 transition-all duration-300 top-0',
           'bg-white/95 dark:bg-secondary-900/95 backdrop-blur-md',
           isScrolled && 'shadow-sm dark:shadow-secondary-900/50',
           isPromoVisible && 'lg:top-9'
         )}
-        style={{ top: isPromoVisible ? '36px' : '0' }}
       >
         <div className="container-premium">
           <div className="flex items-center justify-between lg:grid lg:grid-cols-3 h-16 lg:h-20">
