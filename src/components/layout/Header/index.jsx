@@ -80,7 +80,8 @@ export default function Header() {
         className={cn(
           'fixed left-0 right-0 z-40 transition-all duration-300',
           'bg-white/95 dark:bg-secondary-900/95 backdrop-blur-md',
-          isScrolled && 'shadow-sm dark:shadow-secondary-900/50'
+          isScrolled && 'shadow-sm dark:shadow-secondary-900/50',
+          isPromoVisible && 'lg:top-9'
         )}
         style={{ top: isPromoVisible ? '36px' : '0' }}
       >
@@ -247,7 +248,7 @@ export default function Header() {
         </div>
       </header>
 
-      <div className={cn('transition-all duration-300', isPromoVisible ? 'h-[52px] lg:h-[92px]' : 'h-16 lg:h-20')} />
+      <div className={cn('transition-all duration-300', isPromoVisible ? 'h-16 lg:h-[116px]' : 'h-16 lg:h-20')} />
 
       <AnimatePresence>
         {isMobileMenuOpen && (
